@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  {% include "header.html" %}
+
+  <title>{% block head_title %}{% endblock %}</title>
+  {% block extra_head %} {% endblock %}
+  <style type="text/css">
+    /* Modern form controls */
+    .form-control {
+      display: block;
+      width: 100%;
+      height: calc(1.5em + .75rem + 2px);
+      padding: .75rem 1rem;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #495057;
+      background-color: #fff;
+      background-clip: padding-box;
+      border: 2px solid #e8ecef;
+      border-radius: .5rem;
+      transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out, transform .15s ease-in-out;
+    }
+    
+    .form-control:focus {
+      border-color: #007bff;
+      box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Modern body styling */
+    body {
+      font-family: 'Montserrat-Regular', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #fafafa;
+    }
+
+    /* Modern alerts */
+    .alert {
+      border: none;
+      border-radius: .75rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    /* Modern buttons */
+    .btn {
+      border-radius: .5rem;
+      padding: .75rem 1.5rem;
+      font-weight: 500;
+      transition: all .15s ease-in-out;
+      border: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Modern spacing */
+    .mt-2 {
+      margin-top: 1rem !important;
+    }
+
+    /* Responsive Design Improvements */
+    @media (max-width: 768px) {
+      body {
+        font-size: 0.95rem;
+      }
+      
+      .form-control {
+        padding: .625rem .875rem;
+        font-size: 0.95rem;
+      }
+      
+      .btn {
+        padding: .625rem 1.25rem;
+        font-size: 0.95rem;
+      }
+      
+      .alert {
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      body {
+        font-size: 0.9rem;
+      }
+      
+      .form-control {
+        padding: .5rem .75rem;
+        font-size: 0.9rem;
+      }
+      
+      .btn {
+        padding: .5rem 1rem;
+        font-size: 0.9rem;
+        width: 100%;
+        margin-bottom: 0.5rem;
+      }
+      
+      .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+      }
+    }
+  </style>
+  <body class="animsition">
+    {% include "nav.html"%}
+    <div class="mt-2">
+      {% if messages %} {% for message in messages %}
+      <div
+        class="alert alert-{{ message.tags }} alert-dismissible fade show"
+        role="alert"
+      >
+        {{ message }}
+
+        <button
+          type="button"
+          class="close"
+          data-dismiss="alert"
+          aria-label="Close"
+        >
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </div>
+
+    {% endfor %} 
+    {% endif %} 
+
+    {% block content %} 
+    {% endblock content %}
+
+     {% block extra_body %} 
+     {% endblock %} 
+
+    {% include "footer.html"%} 
+    {% include "script.html"%}
+
+    {% block extra_scripts %}
+    {% endblock extra_scripts %}
+  </body>
+</html>

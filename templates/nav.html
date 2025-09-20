@@ -1,0 +1,525 @@
+{% load static %}
+{% load cart_template_tags %}
+{% load category_template_tags %}
+
+<style>
+	.topbar {
+		background-color: #fdf5e6;
+		color: black !important;
+	}
+	.topbar a:hover{
+		color: black;
+	}
+
+	/* Modern Header Styling */
+	/* .header1 {
+		box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+		background: #ffffff;
+		position: sticky;
+		top: 0;
+		z-index: 1000;
+		border-bottom: 1px solid #e9ecef;
+	} */
+
+	.container-menu-header {
+		/* padding: 0.75rem 2rem;
+		max-width: 1400px; */
+		margin: 0 auto;
+	}
+
+	.wrap_header {
+		display: grid;
+		grid-template-columns: 1fr 2fr 1fr;
+		align-items: center;
+		width: 100%;
+		height: 70px;
+		gap: 2rem;
+	}
+
+	/* Logo Styling */
+	.header-left {
+		display: flex;
+		justify-content: flex-start;
+		align-items: center;
+	}
+
+	.logo {
+		text-decoration: none;
+		transition: transform 0.3s ease;
+		display: inline-block;
+	}
+
+	.logo:hover {
+		transform: scale(1.02);
+		text-decoration: none;
+	}
+
+	.logo p {
+		color: #2c3e50 !important;
+		font-weight: 700;
+		margin: 0;
+		font-size: 1.8rem;
+		letter-spacing: -0.5px;
+		font-family: 'Montserrat-Bold', sans-serif;
+	}
+
+	.logo-initial {
+		color: #3498db !important;
+		font-size: 2.2rem !important;
+		font-weight: 900;
+		margin-right: 2px;
+	}
+
+	/* Navigation Center */
+	.header-center {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	/* Navigation Right */
+	.header-right {
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+	}
+
+	/* Navigation Links */
+	.main_menu {
+		display: flex; 
+		list-style: none; 
+		margin: 0; 
+		padding: 0; 
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.main_menu li {
+		position: relative;
+	}
+
+	.main_menu li a {
+		color: #2c3e50;
+		text-decoration: none;
+		font-weight: 600;
+		padding: 0.75rem 1.5rem;
+		border-radius: 2rem;
+		transition: all 0.3s ease;
+		position: relative;
+		font-size: 0.95rem;
+		letter-spacing: 0.3px;
+		border: 2px solid transparent;
+	}
+
+	.main_menu li a:hover {
+		background: linear-gradient(135deg, #3498db, #2980b9);
+		color: white;
+		transform: translateY(-2px);
+		box-shadow: 0 6px 20px rgba(52, 152, 219, 0.25);
+		text-decoration: none;
+		border-color: transparent;
+	}
+
+	/* Cart Icon Styling */
+	.header-wrapicon2 {
+		position: relative;
+		transition: all 0.3s ease;
+		display: inline-flex;
+		padding: 0.75rem;
+		border-radius: 50%;
+		background: #f8f9fa;
+		border: 2px solid transparent;
+	}
+
+	.header-wrapicon2:hover {
+		transform: scale(1.05);
+		background: #3498db;
+		border-color: #3498db;
+	}
+
+	.header-wrapicon2 img {
+		width: 24px;
+		height: 24px;
+		filter: brightness(0) saturate(100%) invert(20%) sepia(15%) saturate(1396%) hue-rotate(169deg) brightness(95%) contrast(89%);
+		transition: filter 0.3s ease;
+	}
+
+	.header-wrapicon2:hover img {
+		filter: brightness(0) saturate(100%) invert(100%);
+	}
+
+	.header-icons-noti {
+		background: linear-gradient(135deg, #e74c3c, #c0392b);
+		color: white;
+		border-radius: 50%;
+		font-size: 0.7rem;
+		font-weight: bold;
+		padding: 0.3rem;
+		position: absolute;
+		top: -2px;
+		right: -2px;
+		box-shadow: 0 2px 8px rgba(231, 76, 60, 0.4);
+		min-width: 22px;
+		height: 22px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid white;
+	}
+
+	/* Dropdown Menu */
+	.sub_menu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		background: white;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+		border-radius: 0.5rem;
+		padding: 0.5rem 0;
+		min-width: 150px;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(-10px);
+		transition: all 0.3s ease;
+	}
+
+	.main_menu li:hover .sub_menu {
+		opacity: 1;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.sub_menu li {
+		width: 100%;
+	}
+
+	.sub_menu li a {
+		display: block;
+		padding: 0.75rem 1rem;
+		color: #2c3e50;
+		border-radius: 0;
+	}
+
+	.sub_menu li a:hover {
+		background-color: #f8f9fa;
+		color: #3498db;
+	}
+
+	/* Responsive Design */
+	@media (max-width: 992px) {
+		.container-menu-header {
+			padding: 0.75rem 1.5rem;
+		}
+		
+		.wrap_header {
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 1rem;
+			height: 65px;
+		}
+		
+		.main_menu {
+			gap: 1.5rem;
+		}
+		
+		.logo p {
+			font-size: 1.6rem;
+		}
+
+		.logo-initial {
+			font-size: 2rem !important;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.container-menu-header {
+			padding: 0.75rem 1rem;
+		}
+
+		.wrap_header {
+			display: flex;
+			flex-direction: column;
+			height: auto;
+			gap: 1rem;
+			padding: 1rem 0;
+		}
+		
+		.header-left {
+			order: 1;
+			justify-content: center;
+		}
+
+		.header-center {
+			order: 2;
+		}
+		
+		.header-right {
+			order: 3;
+			justify-content: center;
+		}
+		
+		.main_menu {
+			gap: 1.5rem;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		
+		.logo p {
+			font-size: 1.5rem;
+		}
+
+		.logo-initial {
+			font-size: 1.8rem !important;
+		}
+
+		.main_menu li a {
+			padding: 0.625rem 1.25rem;
+			font-size: 0.9rem;
+		}
+	}
+
+	@media (max-width: 576px) {
+		.container-menu-header {
+			padding: 0.5rem 0.75rem;
+		}
+		
+		.wrap_header {
+			gap: 0.75rem;
+			padding: 0.75rem 0;
+		}
+		
+		.main_menu {
+			gap: 1rem;
+		}
+		
+		.main_menu li a {
+			padding: 0.5rem 1rem;
+			font-size: 0.85rem;
+		}
+		
+		.logo p {
+			font-size: 1.3rem;
+		}
+
+		.logo-initial {
+			font-size: 1.6rem !important;
+		}
+		
+		.header-icons-noti {
+			font-size: 0.65rem;
+			min-width: 20px;
+			height: 20px;
+		}
+
+		.header-wrapicon2 {
+			padding: 0.5rem;
+		}
+
+		.header-wrapicon2 img {
+			width: 20px;
+			height: 20px;
+		}
+	}
+</style>
+<!-- Header -->
+<header class="header1">
+		<!-- Header desktop -->
+		<div class="container-menu-header">
+
+			<div class="wrap_header">
+				<!-- Logo - Left Side -->
+				<div class="header-left">
+					<a href="/" class="logo">
+						<p><span class="logo-initial">D</span>JANGO SHOP</p>
+					</a>
+				</div>
+
+				<!-- Navigation Menu - Center -->
+				<div class="header-center">
+					<nav class="menu">
+						<ul class="main_menu">
+							<li>
+								<a href="/">Home</a>
+							</li>
+							<li>
+								<a href="/shop/">Shop</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+
+				<!-- User Actions - Right Side -->
+				<div class="header-right">
+					<nav class="menu">
+						<ul class="main_menu">
+							{% if request.user.is_authenticated %}
+							<li>
+								<div class="header-wrapicon2">
+									<a href="{% url 'core:order-summary' %}">
+										<img src="{% static 'images/icons/icon-header-02.png' %}" class="header-icon1 js-show-header-dropdown" alt="ICON">
+										<span class="header-icons-noti">{{ request.user|cart_item_count }}</span>
+									</a>
+								</div>
+							</li>
+							<li>
+								<a href="{% url 'account_logout' %}">Logout</a>
+							</li>
+							{% else %}
+							<li>
+								<a href="#">Login</a>
+								<ul class="sub_menu">
+									<li><a href="{% url 'account_login' %}">Login</a></li>
+									<li><a href="{% url 'account_signup' %}">SignUp</a></li>
+								</ul>
+							</li>
+							{% endif %}
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+
+		<!-- Header Mobile -->
+		<div class="wrap_header_mobile">
+			<!-- Logo moblie -->
+			<a href="index.html" class="logo-mobile">
+				<img src="{% static 'images/icons/logo.png' %}" alt="IMG-LOGO">
+			</a>
+
+			<!-- Button show menu -->
+			<div class="btn-show-menu">
+				<!-- Header Icon mobile -->
+				<div class="header-icons-mobile">
+					<a href="#" class="header-wrapicon1 dis-block">
+						<img src="{% static 'images/icons/icon-header-01.png' %}" class="header-icon1" alt="ICON">
+					</a>
+
+					<span class="linedivide2"></span>
+
+					<div class="header-wrapicon2">
+						<img src="{% static 'images/icons/icon-header-02.png' %}" class="header-icon1 js-show-header-dropdown" alt="ICON">
+						<span class="header-icons-noti">0</span>
+
+						<!-- Header cart noti -->
+						<div class="header-cart header-dropdown">
+							<ul class="header-cart-wrapitem">
+								<li class="header-cart-item">
+									<div class="header-cart-item-img">
+										<img src="{% static 'images/item-cart-01.jpg' %}" alt="IMG">
+									</div>
+
+									<div class="header-cart-item-txt">
+										<a href="#" class="header-cart-item-name">
+											White Shirt With Pleat Detail Back
+										</a>
+
+										<span class="header-cart-item-info">
+											1 x $19.00
+										</span>
+									</div>
+								</li>
+
+								<li class="header-cart-item">
+									<div class="header-cart-item-img">
+										<img src="{% static 'images/item-cart-02.jpg' %}" alt="IMG">
+									</div>
+
+									<div class="header-cart-item-txt">
+										<a href="#" class="header-cart-item-name">
+											Converse All Star Hi Black Canvas
+										</a>
+
+										<span class="header-cart-item-info">
+											1 x $39.00
+										</span>
+									</div>
+								</li>
+
+								<li class="header-cart-item">
+									<div class="header-cart-item-img">
+										<img src="{% static 'images/item-cart-03.jpg' %}" alt="IMG">
+									</div>
+
+									<div class="header-cart-item-txt">
+										<a href="#" class="header-cart-item-name">
+											Nixon Porter Leather Watch In Tan
+										</a>
+
+										<span class="header-cart-item-info">
+											1 x $17.00
+										</span>
+									</div>
+								</li>
+							</ul>
+
+							<div class="header-cart-total">
+								Total: $75.00
+							</div>
+
+							<div class="header-cart-buttons">
+								<div class="header-cart-wrapbtn">
+									<!-- Button -->
+									<a href="cart.html" class="flex-c-m size1 bg1 bo-rad-20 hov1 s-text1 trans-0-4">
+										View Cart
+									</a>
+								</div>
+
+								<div class="header-cart-wrapbtn">
+									<!-- Button -->
+									<a href="#" class="flex-c-m size1 bg1 bo-rad-20 hov1 s-text1 trans-0-4">
+										Check Out
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="btn-show-menu-mobile hamburger hamburger--squeeze">
+					<span class="hamburger-box">
+						<span class="hamburger-inner"></span>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- Menu Mobile -->
+		<div class="wrap-side-menu" >
+			<nav class="side-menu">
+				<ul class="main-menu">
+					
+
+					
+					
+
+					<li class="item-menu-mobile">
+						<a href="/">Home</a>
+					</li>
+
+					<li class="item-menu-mobile">
+						<a href="/shop">Shop</a>
+					</li>
+
+				
+
+					{% if request.user.is_authenticated %}
+					<li class="item-menu-mobile">
+						<a href="{% url 'core:order-summary' %}">Cart<span class="badge badge-dark">{{ request.user|cart_item_count }}</span></a>
+					</li>
+					<li class="item-menu-mobile">
+						<a href="{% url 'account_logout' %}">Logout</a>
+					</li>
+					{% else %}
+					<li class="item-menu-mobile">
+						<a href="#">Login</a>
+						<ul class="sub-menu">
+							<li><a href="{% url 'account_login' %}">Login</a></li>
+							<li><a href="{% url 'account_signup' %}">SignUp</a></li>
+						</ul>
+						<i class="arrow-main-menu fa fa-angle-right" aria-hidden="true"></i>
+					</li>
+					{% endif %}
+
+				</ul>
+			</nav>
+		</div>
+	</header>
